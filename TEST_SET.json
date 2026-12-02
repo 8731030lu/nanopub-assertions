@@ -1,0 +1,215 @@
+{
+  "description": "Runnable test set: 20 assertions covering clean cases and each quality-rule failure. Run with `python scripts/test_quality.py`. All content is illustrative (synthetic).",
+  "paper_text": {
+    "pages": [
+      {
+        "page": 1,
+        "text": "Our method achieves 94.2% accuracy, surpassing the baseline by 3.1 points. The activation energy is 42.7 kJ/mol. Increasing temperature raises the reaction rate. Variable A correlates with variable B. The sample belongs to the treatment group.",
+        "paragraphs": [
+          {"paragraph": 1, "text": "Our method achieves 94.2% accuracy, surpassing the baseline by 3.1 points. The activation energy is 42.7 kJ/mol. Increasing temperature raises the reaction rate. Variable A correlates with variable B. The sample belongs to the treatment group."}
+        ]
+      }
+    ],
+    "errors": [],
+    "ocr": false
+  },
+  "expected_cross_rules": ["DEDUPLICATE", "CONFLICT"],
+  "assertions": [
+    {
+      "assertion_id": "T01", "claim": "Our method achieves 94.2% accuracy.",
+      "subject": "Our method", "predicate": "reports", "object": "94.2% accuracy",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E01", "quote": "Our method achieves 94.2% accuracy", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T02", "claim": "The activation energy is 42.7 kJ/mol.",
+      "subject": "The activation energy", "predicate": "equals", "object": "42.7 kJ/mol",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E02", "quote": "The activation energy is 42.7 kJ/mol", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T03", "claim": "Our method achieves 94.2% accuracy and the activation energy is 42.7 kJ/mol.",
+      "subject": "Our method", "predicate": "reports", "object": "94.2% accuracy",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E03", "quote": "Our method achieves 94.2% accuracy", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": ["TOO_BROAD"]
+    },
+    {
+      "assertion_id": "T04", "claim": "Increasing temperature raises the reaction rate.",
+      "subject": "Temperature", "predicate": "increases", "object": "reaction rate",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E04", "quote": "Increasing temperature raises the reaction rate significantly", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": ["EVIDENCE_NOT_VERBATIM"]
+    },
+    {
+      "assertion_id": "T05", "claim": "Variable A correlates with variable B.",
+      "subject": "Variable A", "predicate": "correlates_with", "object": "variable B",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E05", "quote": "Variable A correlates with variable B", "locator": {"page": "1", "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": ["LOCATOR_MISSING"]
+    },
+    {
+      "assertion_id": "T06", "claim": "Variable A correlates with variable B.",
+      "subject": "Variable A", "predicate": "was_associated_with", "object": "variable B",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E06", "quote": "Variable A correlates with variable B", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": ["RELATION_UNKNOWN"]
+    },
+    {
+      "assertion_id": "T07", "claim": "The sample belongs to the treatment group.",
+      "subject": "The sample", "predicate": "belongs_to", "object": "the treatment group",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E07", "quote": "The sample belongs to the treatment group", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {}, "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": ["SOURCE_MISSING"]
+    },
+    {
+      "assertion_id": "T08", "claim": "Our method achieves 94.2% accuracy.",
+      "subject": "Our method", "predicate": "reports", "object": "94.2% accuracy",
+      "evidence": [{"evidence_id": "E08", "quote": "Our method achieves 94.2% accuracy", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": ["COMPLETENESS_MISSING"]
+    },
+    {
+      "assertion_id": "T09", "claim": "Our method achieves 94.2% accuracy.",
+      "subject": "The proposed approach", "predicate": "reports", "object": "94.2% accuracy",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E09", "quote": "Our method achieves 94.2% accuracy", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": ["SUBJECT_MISSING"]
+    },
+    {
+      "assertion_id": "T10", "claim": "Increasing temperature significantly raises the reaction rate across all tested conditions.",
+      "subject": "Temperature", "predicate": "increases", "object": "reaction rate",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E10", "quote": "reaction rate", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": ["EVIDENCE_SUFFICIENCY"]
+    },
+    {
+      "assertion_id": "T11", "claim": "Increasing temperature raises the reaction rate.",
+      "subject": "Temperature", "predicate": "increases", "object": "reaction rate",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E11", "quote": "Increasing temperature raises the reaction rate", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T12", "claim": "The sample belongs to the treatment group.",
+      "subject": "The sample", "predicate": "belongs_to", "object": "the treatment group",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E12", "quote": "The sample belongs to the treatment group", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T13", "claim": "Variable A correlates with variable B.",
+      "subject": "Variable A", "predicate": "correlates_with", "object": "variable B",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E13", "quote": "Variable A correlates with variable B", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T14", "claim": "The activation energy is 42.7 kJ/mol.",
+      "subject": "The activation energy", "predicate": "equals", "object": "42.7 kJ/mol",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E14", "quote": "The activation energy is 42.7 kJ/mol", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T15", "claim": "Increasing temperature raises the reaction rate",
+      "subject": "Temperature", "predicate": "increases", "object": "reaction rate",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E15", "quote": "Increasing temperature raises the reaction rate", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T16", "claim": "Increasing temperature increases the reaction rate.",
+      "subject": "Temperature", "predicate": "increases", "object": "reaction rate",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E16", "quote": "Increasing temperature raises the reaction rate", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T17", "claim": "Increasing temperature does not increase the reaction rate.",
+      "subject": "Temperature", "predicate": "increases", "object": "reaction rate",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "negative",
+      "evidence": [{"evidence_id": "E17", "quote": "Increasing temperature raises the reaction rate", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T18", "claim": "Our method achieves 94.2% accuracy.",
+      "subject": "Our method", "predicate": "within_range", "object": "[90, 100]",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E18", "quote": "Our method achieves 94.2% accuracy", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T19", "claim": "The study uses the treatment group.",
+      "subject": "The study", "predicate": "uses", "object": "the treatment group",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E19", "quote": "The sample belongs to the treatment group", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T20", "claim": "The activation energy is 42.7 kJ/mol.",
+      "subject": "The activation energy", "predicate": "equals", "object": "42.7 kJ/mol",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E20", "quote": "The activation energy is 42.7 kJ/mol", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "high", "basis": "explicit"}, "verification_status": "verified", "uncertainty": null,
+      "expected_findings": []
+    },
+    {
+      "assertion_id": "T21", "claim": "Variable A causes variable B.",
+      "subject": "Variable A", "predicate": "correlates_with", "object": "variable B",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "low", "basis": "inference"}, "verification_status": "unreported", "uncertainty": "causal wording not supported by source",
+      "expected_findings": ["DIRECTION_MISMATCH"]
+    },
+    {
+      "assertion_id": "T22", "claim": "Variable A correlates with variable B.",
+      "subject": "Variable A", "predicate": "causes", "object": "variable B",
+      "scope": {"conditions": [], "domain": "", "limitations": []}, "polarity": "positive",
+      "evidence": [{"evidence_id": "E22", "quote": "Variable A correlates with variable B", "locator": {"page": 1, "paragraph": 1}, "evidence_type": "direct", "sufficiency": "minimal_sufficient"}],
+      "source": {"paper_id": "s1", "title": "T", "authors": ["A"], "year": 2026, "version": "v1", "doi": null},
+      "confidence": {"level": "low", "basis": "inference"}, "verification_status": "verified", "uncertainty": "predicate upgraded to causal without source support",
+      "expected_findings": ["DIRECTION_MISMATCH"]
+    }
+  ]
+}

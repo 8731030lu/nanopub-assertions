@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/example/nanopub-assertions/schema/assertion.schema.json",
+  "title": "Nanopub Assertion",
+  "description": "A single fine-grained, independently verifiable scientific assertion with minimal evidence grounding and source metadata.",
+  "type": "object",
+  "required": [
+    "assertion_id", "claim", "subject", "predicate", "object",
+    "scope", "polarity", "evidence", "source", "confidence",
+    "verification_status", "uncertainty"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "assertion_id": {"type": "string", "description": "Stable unique id within the case, e.g. A001."},
+    "claim": {"type": "string", "description": "Single, independently verifiable claim (not a whole paragraph)."},
+    "subject": {"type": "string", "description": "Entity/concept the claim is about."},
+    "predicate": {
+      "type": "string",
+      "description": "Relation type from the controlled vocabulary.",
+      "enum": [
+        "reports", "demonstrates", "shows", "finds", "concludes", "suggests",
+        "causes", "increases", "decreases", "correlates_with", "predicts",
+        "outperforms", "matches", "differs_from", "approximates",
+        "is_a", "consists_of", "belongs_to",
+        "equals", "greater_than", "less_than", "within_range",
+        "uses", "applies", "implements", "evaluates",
+        "relation_unknown"
+      ]
+    },
+    "object": {"type": "string", "description": "Value/entity/result; may be empty string for subject-only claims."},
+    "scope": {
+      "type": "object",
+      "required": ["conditions", "domain", "limitations"],
+      "properties": {
+        "conditions": {"type": "array", "items": {"type": "string"}},
+        "domain": {"type": "string"},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "polarity": {"type": "string", "enum": ["positive", "negative", "modal", "conditional"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "quote", "locator", "evidence_type", "sufficiency"],
+        "properties": {
+          "evidence_id": {"type": "string"},
+          "quote": {"type": "string", "description": "Verbatim minimal-sufficient fragment from the paper."},
+          "locator": {
+            "type": "object",
+            "required": ["page", "paragraph"],
+            "properties": {
+              "page": {"type": "integer"},
+              "paragraph": {"type": "integer"},
+              "sentence": {"type": "integer", "description": "Optional 1-based sentence index within the paragraph."},
+              "anchor": {"type": "string", "description": "Fig./Table/Eq. number when evidence is cross-figure."}
+            }
+          },
+          "evidence_type": {"type": "string", "enum": ["direct", "indirect"]},
+          "sufficiency": {"type": "string", "enum": ["minimal_sufficient", "redundant", "partial", "insufficient"]}
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["paper_id", "title", "authors", "year", "version", "doi"],
+      "properties": {
+        "paper_id": {"type": "string"},
+        "title": {"type": "string"},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "year": {"type": ["integer", "null"]},
+        "version": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]}
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "required": ["level", "basis"],
+      "properties": {
+        "level": {"type": "string", "enum": ["high", "medium", "low"]},
+        "basis": {"type": "string", "enum": ["explicit", "inference", "assumption"]}
+      }
+    },
+    "verification_status": {"type": "string", "enum": ["verified", "unverified", "conflict", "unreported"]},
+    "uncertainty": {"type": ["string", "null"]},
+    "merged_from": {"type": "array", "items": {"type": "string"}, "description": "Ids merged into this assertion during dedup/merge."}
+  }
+}

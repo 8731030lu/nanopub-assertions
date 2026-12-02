@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/example/nanopub-assertions/schema/result.schema.json",
+  "title": "Nanopub Result",
+  "description": "Top-level result.json contract: case_id + output_contract fields + standard assertion structure + status/sources/uncertainty/change records.",
+  "type": "object",
+  "required": [
+    "case_id", "status", "output_contract", "source_metadata",
+    "assertions", "uncertainty", "change_records", "completeness", "artifacts"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["success", "partial", "unable"]},
+    "output_contract": {
+      "type": "object",
+      "description": "Verbatim echo of the case's output_contract keys; missing values are null/[] and unknown keys are preserved."
+    },
+    "source_metadata": {
+      "type": "object",
+      "properties": {
+        "paper_id": {"type": "string"},
+        "title": {"type": "string"},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "year": {"type": ["integer", "null"]},
+        "version": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]},
+        "material_path": {"type": "string"}
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {"$ref": "assertion.schema.json"}
+    },
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "change_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": {"type": "string"},
+          "action": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "properties": {
+        "field_completeness": {"type": "number", "minimum": 0, "maximum": 1},
+        "limits": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "artifacts": {"type": "array", "items": {"type": "string"}}
+  }
+}
